@@ -1,0 +1,399 @@
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import Stats from '@/components/Stats';
+import Specialties from '@/components/Specialties';
+import News from '@/components/News';
+import AboutCollege from '@/components/AboutCollege';
+import { Users, Award, Heart, BookOpen, Calendar, MapPin, Phone, Mail, Instagram, Facebook, Send } from 'lucide-react';
+import { Toaster, toast } from 'sonner';
+
+export default function KyzylordaMedicalCollege() {
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    
+    // Simulate sending
+    setTimeout(() => {
+      toast.success('Заявка успешно отправлена!', {
+        description: 'Мы свяжемся с вами в ближайшее время.',
+        action: {
+          label: 'Закрыть',
+          onClick: () => {},
+        },
+      });
+      form.reset();
+    }, 600);
+  };
+
+  return (
+    <main className="overflow-hidden">
+      <Navbar />
+      <Hero />
+      <Stats />
+
+      {/* Specialties */}
+      <Specialties />
+
+      {/* About College */}
+      <AboutCollege />
+
+      {/* Applicants Section */}
+      <section id="applicants" className="py-24 bg-slate-900 text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-2xl mb-16">
+            <div className="text-accent text-sm font-medium tracking-[2px]">ДЛЯ АБИТУРИЕНТОВ</div>
+            <h2 className="text-5xl font-semibold tracking-tight mt-4">Как поступить в КВМК</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { icon: BookOpen, title: 'Специальности и условия', desc: '8 направлений, бюджетные места и платное обучение' },
+              { icon: Calendar, title: 'Правила приёма 2026', desc: 'Сроки подачи документов: 20 июня — 25 августа' },
+              { icon: Award, title: 'Государственные гранты', desc: 'Более 180 грантов ежегодно' },
+              { icon: Users, title: 'Документы для поступления', desc: 'Аттестат, медсправка, фото, заявление' },
+              { icon: Heart, title: 'Вступительные экзамены', desc: 'Собеседование и тестирование' },
+              { icon: MapPin, title: 'Стоимость обучения', desc: 'От 280 000 тенге в год (заочная форма)' },
+            ].map((item, i) => (
+              <div key={i} className="glass-dark p-8 rounded-3xl border border-white/10">
+                <item.icon className="w-9 h-9 text-accent mb-8" />
+                <h3 className="text-2xl font-semibold mb-4">{item.title}</h3>
+                <p className="text-white/70">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <a href="#contacts" className="inline-flex items-center gap-3 px-10 py-4 bg-white text-slate-950 font-semibold rounded-2xl hover:bg-white/90 transition">
+              Подать документы онлайн
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Students Section */}
+      <section id="students" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="text-primary text-sm font-semibold tracking-widest">ДЛЯ СТУДЕНТОВ</div>
+            <h2 className="text-5xl font-semibold tracking-tight mt-4">Всё для комфортного обучения</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { title: 'Электронный журнал', desc: 'Просмотр оценок, посещаемости и расписания в личном кабинете' },
+              { title: 'Практика и стажировки', desc: 'Партнёрство с 47 медицинскими организациями области' },
+              { title: 'Библиотека и методические материалы', desc: 'Более 35 000 учебных изданий + электронная библиотека' },
+              { title: 'Трудоустройство', desc: '98% выпускников трудоустраиваются в первый год после окончания' },
+            ].map((item, index) => (
+              <div key={index} className="p-10 border border-slate-200 rounded-3xl hover:border-primary/50 transition-all group">
+                <div className="text-6xl font-semibold text-primary/10 group-hover:text-primary/20 transition mb-4">0{index + 1}</div>
+                <h3 className="text-3xl font-semibold mb-4 tracking-tight">{item.title}</h3>
+                <p className="text-xl text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Parents Section */}
+      <section id="parents" className="py-24 bg-slate-50 border-t border-b">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+          <div className="max-w-xl mx-auto mb-14">
+            <div className="text-primary text-sm font-medium tracking-[2px]">ДЛЯ РОДИТЕЛЕЙ</div>
+            <h2 className="text-5xl font-semibold tracking-tight mt-4">Мы всегда на связи</h2>
+            <p className="mt-6 text-xl text-slate-600">Родители могут получать информацию об успеваемости, посещать родительские собрания и обращаться к психологу колледжа.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 text-left">
+            {[
+              { title: 'Успеваемость в реальном времени', desc: 'Электронный дневник доступен родителям 24/7' },
+              { title: 'Воспитательная работа', desc: 'Кураторские часы, психологическая поддержка, профилактика' },
+              { title: 'Советы психолога', desc: 'Бесплатные консультации для студентов и родителей' },
+            ].map((item, i) => (
+              <div key={i} className="bg-white p-9 rounded-3xl border">
+                <h3 className="font-semibold text-2xl mb-4">{item.title}</h3>
+                <p className="text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Administration */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="text-primary text-sm font-medium tracking-[2px]">РУКОВОДСТВО</div>
+            <h2 className="text-5xl font-semibold tracking-tight">Администрация колледжа</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { name: 'Айгуль Сейткалиевна Кенжебаева', position: 'Директор колледжа', photo: 'https://images.unsplash.com/photo-1573496359142-4c2a7d8f0a1e?q=80&w=400' },
+              { name: 'Бакытжан Маратович Султанов', position: 'Заместитель директора по учебной работе', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400' },
+              { name: 'Гульмира Ерболатовна Токтабаева', position: 'Заместитель директора по воспитательной работе', photo: 'https://images.unsplash.com/photo-1580894732444-8ec3f5e4c2a5?q=80&w=400' },
+              { name: 'Асель Нуржановна Абдрахманова', position: 'Заведующая отделением сестринского дела', photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=400' },
+            ].map((person, index) => (
+              <div key={index} className="group">
+                <div className="relative overflow-hidden rounded-3xl aspect-[4/3] mb-6">
+                  <img 
+                    src={person.photo} 
+                    alt={person.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 to-transparent" />
+                </div>
+                <div>
+                  <div className="font-semibold text-xl leading-tight">{person.name}</div>
+                  <div className="text-primary mt-1 text-sm">{person.position}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 bg-white border-t">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex justify-between items-end mb-12">
+            <div>
+              <div className="text-primary text-sm font-medium tracking-widest">ЖИЗНЬ КОЛЛЕДЖА</div>
+              <h2 className="text-5xl font-semibold tracking-tight">Галерея</h2>
+            </div>
+            <div className="hidden md:block text-sm text-slate-500">Нажмите на фото, чтобы увеличить</div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {[
+              'https://images.unsplash.com/photo-1559757148-5e350c29a2b1?q=80&w=2070',
+              'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070',
+              'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?q=80&w=2070',
+              'https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=2070',
+              'https://images.unsplash.com/photo-1584982751601-97dcc096659c?q=80&w=2070',
+              'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070',
+              'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070',
+              'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2070',
+            ].map((img, index) => (
+              <div 
+                key={index} 
+                className="group relative aspect-[16/10] overflow-hidden rounded-3xl cursor-pointer"
+                onClick={() => {
+                  const modal = document.createElement('div');
+                  modal.className = 'fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-4';
+                  modal.innerHTML = `
+                    <div class="relative max-w-5xl w-full">
+                      <img src="${img}" class="w-full rounded-3xl shadow-2xl" />
+                      <button class="absolute -top-4 -right-4 bg-white text-black w-10 h-10 rounded-full flex items-center justify-center text-2xl">×</button>
+                    </div>
+                  `;
+                  document.body.appendChild(modal);
+                  modal.onclick = () => modal.remove();
+                }}
+              >
+                <img 
+                  src={img} 
+                  alt={`Галерея ${index + 1}`}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Conferences */}
+      <section className="py-24 bg-slate-900 text-white">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+          <div className="text-accent text-sm tracking-[3px] mb-4">НАУКА И РАЗВИТИЕ</div>
+          <h2 className="text-6xl font-semibold tracking-tighter mb-8">Международные конференции<br />и научная деятельность</h2>
+          
+          <div className="grid md:grid-cols-3 gap-6 mt-16 text-left">
+            {[
+              'Ежегодная международная научно-практическая конференция «Современные технологии в медицине»',
+              'Олимпиады и конкурсы профессионального мастерства среди студентов СНГ',
+              'Совместные научные проекты с университетами Австрии, Турции и России',
+            ].map((text, i) => (
+              <div key={i} className="glass-dark p-8 rounded-3xl border border-white/10">
+                <div className="text-6xl font-light text-white/10 mb-8">0{i+1}</div>
+                <p className="text-lg leading-snug">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Map */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-10">
+            <div className="text-primary text-sm font-medium tracking-widest">ГДЕ МЫ НАХОДИМСЯ</div>
+            <h3 className="text-4xl font-semibold mt-3">г. Кызылорда, Казахстан</h3>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden border shadow-xl h-[520px] relative">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.8!2d65.5!3d44.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDUxJzAwLjAiTiA2NcKwMzAnMDAuMCJF!5e0!3m2!1sru!2skz!4v1710000000000" 
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen 
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="absolute bottom-6 left-6 glass px-6 py-4 rounded-2xl text-sm">
+              <div className="font-semibold">Кызылординский высший медицинский колледж</div>
+              <div className="text-slate-600">г. Кызылорда, ул. Байтурсынова, 12</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contacts + Form */}
+      <section id="contacts" className="py-24 bg-slate-950 text-white">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+          <div>
+            <div className="text-accent text-sm tracking-[3px] mb-4">СВЯЖИТЕСЬ С НАМИ</div>
+            <h2 className="text-6xl font-semibold tracking-tighter leading-none mb-10">Готовы начать<br />свой путь<br />в медицине?</h2>
+
+            <div className="space-y-8 text-lg">
+              <div className="flex gap-5">
+                <Phone className="mt-1.5 w-6 h-6 text-accent flex-shrink-0" />
+                <div>
+                  <div className="font-medium">Приёмная комиссия</div>
+                  <a href="tel:+77242234567" className="text-3xl font-semibold hover:text-accent transition">+7 (7242) 23-45-67</a>
+                </div>
+              </div>
+
+              <div className="flex gap-5">
+                <Mail className="mt-1.5 w-6 h-6 text-accent flex-shrink-0" />
+                <div>
+                  <div className="font-medium">Email</div>
+                  <a href="mailto:info@kvmk.kz" className="hover:text-accent transition">info@kvmk.kz</a>
+                </div>
+              </div>
+
+              <div className="flex gap-5">
+                <MapPin className="mt-1.5 w-6 h-6 text-accent flex-shrink-0" />
+                <div>
+                  <div>г. Кызылорда, ул. Байтурсынова, 12</div>
+                  <div className="text-white/60 text-sm mt-1">Режим работы: Пн–Пт 08:00–17:00</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-14 flex gap-6">
+              <a href="#" className="text-white/70 hover:text-white"><Instagram className="w-6 h-6" /></a>
+              <a href="#" className="text-white/70 hover:text-white"><Facebook className="w-6 h-6" /></a>
+              <a href="#" className="text-white/70 hover:text-white"><Send className="w-6 h-6" /></a>
+            </div>
+          </div>
+
+          {/* Feedback Form */}
+          <div className="glass p-10 rounded-3xl border border-white/10">
+            <h3 className="text-3xl font-semibold mb-8">Оставить заявку</h3>
+            
+            <form onSubmit={handleFormSubmit} className="space-y-6">
+              <div>
+                <label className="block text-sm text-white/70 mb-2">Ваше имя</label>
+                <input 
+                  type="text" 
+                  name="name"
+                  required
+                  className="w-full bg-white/10 border border-white/20 focus:border-accent rounded-2xl px-6 py-4 placeholder:text-white/50 outline-none text-lg"
+                  placeholder="Айжан Сейтова" 
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm text-white/70 mb-2">Телефон</label>
+                  <input 
+                    type="tel" 
+                    name="phone"
+                    required
+                    className="w-full bg-white/10 border border-white/20 focus:border-accent rounded-2xl px-6 py-4 placeholder:text-white/50 outline-none text-lg"
+                    placeholder="+7 777 123 45 67" 
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-white/70 mb-2">Email</label>
+                  <input 
+                    type="email" 
+                    name="email"
+                    className="w-full bg-white/10 border border-white/20 focus:border-accent rounded-2xl px-6 py-4 placeholder:text-white/50 outline-none text-lg"
+                    placeholder="your@email.com" 
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm text-white/70 mb-2">Сообщение / Вопрос</label>
+                <textarea 
+                  name="message"
+                  rows={5}
+                  className="w-full resize-y bg-white/10 border border-white/20 focus:border-accent rounded-2xl px-6 py-4 placeholder:text-white/50 outline-none text-lg"
+                  placeholder="Здравствуйте! Хотелось бы узнать подробнее о специальности «Сестринское дело»..."
+                />
+              </div>
+
+              <button 
+                type="submit"
+                className="w-full mt-4 py-5 bg-white hover:bg-white/90 active:bg-white transition text-slate-950 font-semibold text-lg rounded-2xl"
+              >
+                Отправить заявку
+              </button>
+
+              <p className="text-center text-xs text-white/50 mt-4">
+                Ваши данные защищены. Мы свяжемся с вами в течение 1 рабочего дня.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-950 border-t border-white/10 py-16 text-white/70">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-y-12">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center">
+                <span className="text-xl">🏥</span>
+              </div>
+              <div className="font-semibold text-white text-2xl tracking-tight">КВМК</div>
+            </div>
+            <div className="max-w-xs text-sm leading-relaxed">
+              Кызылординский высший медицинский колледж — лидер медицинского образования в регионе с 1954 года.
+            </div>
+          </div>
+
+          <div className="md:col-span-3">
+            <div className="font-semibold text-white mb-5 tracking-wider text-xs">НАВИГАЦИЯ</div>
+            <div className="space-y-3 text-sm">
+              <a href="#about" className="block hover:text-white">О колледже</a>
+              <a href="#specialties" className="block hover:text-white">Специальности</a>
+              <a href="#applicants" className="block hover:text-white">Абитуриентам</a>
+              <a href="#students" className="block hover:text-white">Студентам</a>
+            </div>
+          </div>
+
+          <div className="md:col-span-4">
+            <div className="font-semibold text-white mb-5 tracking-wider text-xs">КОНТАКТЫ</div>
+            <div className="space-y-3 text-sm">
+              <div>+7 (7242) 23-45-67</div>
+              <div>info@kvmk.kz</div>
+              <div>г. Кызылорда, ул. Байтурсынова, 12</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 pt-8 border-t border-white/10 text-center text-xs text-white/50">
+          © 2026 Кызылординский Высший Медицинский Колледж. Все права защищены.
+        </div>
+      </footer>
+    </main>
+  );
+}

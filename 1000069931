@@ -1,0 +1,194 @@
+'use client';
+
+import { useState } from 'react';
+import { 
+  User, Baby, Stethoscope, Pill, 
+  Smile, Microscope, Glasses, Award 
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const specialties = [
+  {
+    id: 1,
+    icon: User,
+    title: 'Сестринское дело',
+    desc: 'Подготовка медицинских сестер и братьев высшей квалификации',
+    fullDesc: 'Специальность включает глубокое изучение сестринского процесса, паллиативной помощи, организации сестринского дела. Выпускники работают в поликлиниках, стационарах, домах престарелых и хосписах.',
+    duration: '2 года 10 месяцев',
+    form: 'Очная / Заочная'
+  },
+  {
+    id: 2,
+    icon: Stethoscope,
+    title: 'Лечебное дело',
+    desc: 'Подготовка фельдшеров для оказания первичной медицинской помощи',
+    fullDesc: 'Классическая специальность для работы в сельской местности и скорой помощи. Изучение терапии, хирургии, педиатрии, акушерства и гинекологии.',
+    duration: '3 года 10 месяцев',
+    form: 'Очная'
+  },
+  {
+    id: 3,
+    icon: Baby,
+    title: 'Акушерское дело',
+    desc: 'Подготовка акушерок для родовспоможения и женского здоровья',
+    fullDesc: 'Специальность для работы в родильных домах, женских консультациях. Глубокое изучение физиологии и патологии беременности, родов, послеродового периода.',
+    duration: '2 года 10 месяцев',
+    form: 'Очная'
+  },
+  {
+    id: 4,
+    icon: Pill,
+    title: 'Фармация',
+    desc: 'Подготовка провизоров и фармацевтов',
+    fullDesc: 'Изучение фармакологии, фармацевтической технологии, фармакогнозии, организации фармацевтической деятельности. Работа в аптеках и фармацевтических компаниях.',
+    duration: '2 года 10 месяцев',
+    form: 'Очная / Заочная'
+  },
+  {
+    id: 5,
+    icon: Smile,
+    title: 'Стоматология',
+    desc: 'Подготовка зубных техников и ассистентов стоматолога',
+    fullDesc: 'Специальность для работы в стоматологических клиниках. Изучение ортопедической, терапевтической и хирургической стоматологии.',
+    duration: '2 года 10 месяцев',
+    form: 'Очная'
+  },
+  {
+    id: 6,
+    icon: Microscope,
+    title: 'Лабораторная диагностика',
+    desc: 'Подготовка специалистов клинической лабораторной диагностики',
+    fullDesc: 'Работа в клинико-диагностических лабораториях. Изучение гематологии, биохимии, микробиологии, иммунологии и молекулярной диагностики.',
+    duration: '2 года 10 месяцев',
+    form: 'Очная'
+  },
+  {
+    id: 7,
+    icon: Glasses,
+    title: 'Медицинская оптика',
+    desc: 'Подготовка специалистов по изготовлению и подбору очков и контактных линз',
+    fullDesc: 'Уникальная специальность. Изучение офтальмологии, оптики, технологии изготовления очков и контактной коррекции зрения.',
+    duration: '2 года 10 месяцев',
+    form: 'Очная'
+  },
+  {
+    id: 8,
+    icon: Award,
+    title: 'Прикладной бакалавриат',
+    desc: 'Современные программы высшего профессионального образования',
+    fullDesc: 'Новые направления прикладного бакалавриата по самым востребованным специальностям здравоохранения с углубленной практической подготовкой.',
+    duration: '4 года',
+    form: 'Очная'
+  },
+];
+
+export default function Specialties() {
+  const [selected, setSelected] = useState<any>(null);
+
+  return (
+    <section id="specialties" className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <div className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            ВЫБЕРИТЕ СВОЁ БУДУЩЕЕ
+          </div>
+          <h2 className="text-5xl font-semibold tracking-tight mb-4">Востребованные специальности</h2>
+          <p className="max-w-2xl mx-auto text-xl text-slate-600">
+            8 актуальных направлений подготовки с высоким уровнем трудоустройства
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {specialties.map((spec, index) => (
+            <motion.div
+              key={spec.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.03 }}
+              viewport={{ once: true }}
+              onClick={() => setSelected(spec)}
+              className="card-hover group bg-white border border-slate-200 rounded-3xl p-8 cursor-pointer flex flex-col"
+            >
+              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                <spec.icon className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
+              </div>
+
+              <h3 className="text-2xl font-semibold mb-3 tracking-tight">{spec.title}</h3>
+              <p className="text-slate-600 flex-1 mb-8">{spec.desc}</p>
+
+              <div className="flex items-center justify-between text-sm">
+                <div className="text-primary font-medium flex items-center gap-1">
+                  Подробнее <span className="group-hover:translate-x-0.5 transition">→</span>
+                </div>
+                <div className="text-xs px-3 py-1 bg-slate-100 rounded-full text-slate-500">
+                  {spec.duration.split(' ')[0]} лет
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selected && (
+          <div className="fixed inset-0 z-[80] flex items-center justify-center p-6 bg-black/70" onClick={() => setSelected(null)}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.2 }}
+              onClick={e => e.stopPropagation()}
+              className="glass max-w-2xl w-full rounded-3xl overflow-hidden"
+            >
+              <div className="p-10">
+                <div className="flex justify-between items-start mb-8">
+                  <div>
+                    <div className="text-sm text-primary font-medium mb-2">СПЕЦИАЛЬНОСТЬ</div>
+                    <h3 className="text-4xl font-semibold tracking-tight pr-8">{selected.title}</h3>
+                  </div>
+                  <button onClick={() => setSelected(null)} className="text-3xl text-slate-400 hover:text-slate-600">×</button>
+                </div>
+
+                <div className="prose prose-slate max-w-none text-[17px] leading-relaxed mb-10">
+                  {selected.fullDesc}
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div className="bg-slate-50 rounded-2xl p-5">
+                    <div className="text-slate-500 mb-1">Срок обучения</div>
+                    <div className="font-semibold text-lg">{selected.duration}</div>
+                  </div>
+                  <div className="bg-slate-50 rounded-2xl p-5">
+                    <div className="text-slate-500 mb-1">Форма обучения</div>
+                    <div className="font-semibold text-lg">{selected.form}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t p-8 flex justify-end gap-4 bg-white/50">
+                <button 
+                  onClick={() => setSelected(null)}
+                  className="px-8 py-3 text-sm font-medium hover:bg-slate-100 rounded-2xl transition"
+                >
+                  Закрыть
+                </button>
+                <button 
+                  onClick={() => {
+                    setSelected(null);
+                    setTimeout(() => {
+                      document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 300);
+                  }}
+                  className="px-8 py-3 bg-primary text-white rounded-2xl text-sm font-semibold hover:bg-primary/90 transition"
+                >
+                  Подать заявку на эту специальность
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

@@ -1,0 +1,129 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { ArrowRight, Award, Users, Globe } from 'lucide-react';
+
+export default function Hero() {
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition - bodyRect - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  return (
+    <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden bg-slate-950">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0">
+        <img 
+          src="https://images.unsplash.com/photo-1559757148-5e350c29a2b1?q=80&w=2070" 
+          alt="Медицинские студенты" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/60" />
+        <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] bg-[length:4px_4px]" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+        {/* Left Content */}
+        <div className="text-white">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md mb-6">
+            <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+            <span className="text-sm font-medium tracking-widest">ГОСУДАРСТВЕННЫЙ КОЛЛЕДЖ</span>
+          </div>
+
+          <h1 className="text-6xl lg:text-7xl font-semibold tracking-tighter leading-[1.05] mb-6">
+            Добро пожаловать<br />в Кызылординский<br />Высший Медицинский<br />Колледж
+          </h1>
+
+          <p className="max-w-lg text-xl text-white/80 mb-10">
+            Подготовка квалифицированных специалистов здравоохранения нового поколения с 1954 года
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.985 }}
+              onClick={() => scrollTo('about')}
+              className="group flex items-center justify-center gap-3 px-8 py-4 bg-white text-primary font-semibold rounded-2xl text-lg hover:bg-white/90 transition-all"
+            >
+              Подробнее о колледже
+              <ArrowRight className="group-hover:-rotate-45 transition-transform" />
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.985 }}
+              onClick={() => scrollTo('contacts')}
+              className="flex items-center justify-center gap-3 px-8 py-4 border-2 border-white/70 hover:bg-white/10 text-white font-semibold rounded-2xl text-lg transition-all"
+            >
+              Подать заявку
+            </motion.button>
+          </div>
+        </div>
+
+        {/* Right Glass Card */}
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="hidden lg:block glass p-8 rounded-3xl border border-white/30 max-w-md ml-auto"
+        >
+          <div className="space-y-6">
+            <div className="flex items-start gap-4">
+              <div className="mt-1 text-accent">
+                <Award className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="font-semibold">Государственный колледж</div>
+                <div className="text-sm text-slate-600">Лицензированное образование высшего уровня</div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="mt-1 text-accent">
+                <Users className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="font-semibold">Современные лаборатории</div>
+                <div className="text-sm text-slate-600">Оснащены по последнему слову техники</div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="mt-1 text-accent">
+                <Globe className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="font-semibold">Международные партнеры</div>
+                <div className="text-sm text-slate-600">Сотрудничество с вузами Европы и Азии</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-white/20 text-xs text-slate-500">
+            Присоединяйтесь к более чем 25 000 успешных выпускников
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <motion.div 
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/60 text-xs tracking-[3px]"
+      >
+        ПРОКРУТИТЕ ВНИЗ
+        <div className="h-px w-8 bg-white/40 mt-2" />
+      </motion.div>
+    </section>
+  );
+}

@@ -1,0 +1,33 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import { Toaster } from 'sonner';
+
+const inter = Inter({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+});
+
+export const metadata: Metadata = {
+  title: 'Кызылординский Высший Медицинский Колледж | Официальный сайт',
+  description: 'Подготовка квалифицированных специалистов здравоохранения нового поколения. Государственный колледж с 1954 года.',
+  icons: {
+    icon: '/favicon.ico',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="ru" className={inter.variable}>
+      <body className="antialiased bg-[#F8FAFC] text-slate-900">
+        {children}
+        <Toaster position="top-center" richColors closeButton />
+      </body>
+    </html>
+  );
+}
